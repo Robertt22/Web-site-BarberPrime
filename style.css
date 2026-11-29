@@ -1,0 +1,295 @@
+/* =========================================================
+   BARBER PRIME — ESTILOS PERSONALIZADOS
+   Organização por componentes da página e do agendamento.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. MARCA E NAVEGAÇÃO
+   --------------------------------------------------------- */
+
+/* Alinhamento do nome e do slogan na marca da barbearia. */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.brand-name {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #000000;
+}
+
+.brand-slogan {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #000000;
+}
+
+/* Remove o contorno e a sombra de foco do botão do menu mobile. */
+.navbar-toggler,
+.navbar-toggler:focus,
+.navbar-toggler:active,
+.navbar-toggler:focus-visible {
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+/* Mantém a borda do botão discreta quando recebe foco. */
+.navbar-toggler:focus {
+    border-color: rgba(255, 193, 7, 0.5) !important;
+}
+
+
+/* ---------------------------------------------------------
+   2. MODAL E ELEMENTOS DO AGENDAMENTO
+   --------------------------------------------------------- */
+
+.modal-content {
+    border-radius: 16px;
+}
+
+/* ---------------------------------------------------------
+   3. CALENDÁRIO
+   --------------------------------------------------------- */
+
+/* Grade com sete colunas, uma para cada dia da semana. */
+.calendario-grade {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    text-align: center;
+}
+
+/* Cabeçalho dos dias da semana. */
+.calendario-grade .dia-semana {
+    color: #f8f9fa !important;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 8px 2px;
+}
+
+/* Estilo-base dos botões de data. */
+.calendario-dia {
+    min-height: 48px;
+    border-radius: 8px;
+    border: 1px solid #495057;
+    background: #212529;
+    color: white;
+    font-weight: 600;
+}
+
+/* Ajustes aplicados aos botões dentro da grade do calendário. */
+.calendario-grade .calendario-dia {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid #495057;
+    border-radius: 9px;
+    background-color: #212529;
+    color: #f8f9fa;
+    font-weight: 600;
+    transition: .2s;
+}
+
+/* Datas disponíveis. */
+.calendario-dia.disponivel {
+    border-color: #ffc107;
+    color: #ffc107;
+}
+
+.calendario-grade .calendario-dia.disponivel {
+    border-color: #ffc107;
+    color: #ffc107;
+    cursor: pointer;
+}
+
+.calendario-dia.disponivel:hover,
+.calendario-grade .calendario-dia.disponivel:hover {
+    background: #ffc107;
+    color: #212529;
+}
+
+/* Datas que não podem ser selecionadas. */
+.calendario-dia.indisponivel {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.calendario-grade .calendario-dia.indisponivel {
+    background-color: #343a40;
+    border-color: #495057;
+    color: #adb5bd;
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* Data selecionada pelo visitante. */
+.calendario-dia.selecionado {
+    background: #ffc107;
+    color: #212529;
+    border-color: #ffc107;
+}
+
+.calendario-grade .calendario-dia.selecionado {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #212529;
+}
+
+/* Legenda de disponibilidade abaixo do calendário. */
+.legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 13px;
+    color: #adb5bd;
+}
+
+.legenda div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cor {
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.cor.disponivel {
+    background: #ffc107;
+}
+
+.cor.indisponivel {
+    background: #6c757d;
+}
+
+.cor.selecionado {
+    background: #fff;
+    border: 2px solid #ffc107;
+}
+
+/* ---------------------------------------------------------
+   4. SELEÇÃO DE HORÁRIOS
+   --------------------------------------------------------- */
+
+.horario {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ffc107;
+    border-radius: 8px;
+    background: #212529;
+    color: #ffc107;
+    font-weight: 600;
+}
+
+.horario:hover,
+.horario.selecionado {
+    background: #ffc107;
+    color: #212529;
+}
+
+.horario:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------
+   5. OPÇÕES DE PAGAMENTO
+   --------------------------------------------------------- */
+
+.pagamento-opcao {
+    width: 100%;
+    min-height: 115px;
+    background: #212529;
+    color: #ffc107;
+    border: 1px solid #495057;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.pagamento-opcao:hover {
+    background: #ffc107;
+    color: #212529;
+    transform: translateY(-3px);
+}
+
+/* ---------------------------------------------------------
+   6. TEXTOS E RESUMOS DO AGENDAMENTO
+   --------------------------------------------------------- */
+
+/* Alinhamento e contraste dos elementos gerados no calendário. */
+#calendarioDias {
+    text-align: center;
+}
+
+#calendarioDias small,
+#calendarioDias .text-light {
+    color: #f8f9fa !important;
+}
+
+/* Data escolhida na etapa de seleção de horários. */
+#dataEscolhida {
+    color: #f8f9fa !important;
+}
+
+/* Itens do resumo exibido antes da finalização. */
+#resumoPedido .list-group-item {
+    background-color: #212529 !important;
+    color: #f8f9fa !important;
+    border-color: #495057 !important;
+}
+
+#resumoPedido .list-group-item strong {
+    color: #f8f9fa !important;
+}
+
+/* Texto apresentado na tela de conclusão do agendamento. */
+#resumoFinal,
+#resumoFinal p,
+#resumoFinal strong {
+    color: #f8f9fa !important;
+}
+
+
+/* ---------------------------------------------------------
+   7. AJUSTES PARA TELAS PEQUENAS
+   --------------------------------------------------------- */
+
+@media (max-width: 576px) {
+
+    .calendario-dia,
+    .calendario-grade .calendario-dia {
+        min-height: 40px;
+        font-size: 13px;
+    }
+
+    .legenda {
+        gap: 10px;
+        font-size: 11px;
+    }
+
+    .calendario-grade {
+        gap: 4px;
+    }
+
+    .calendario-grade .dia-semana {
+        font-size: 11px;
+        padding: 6px 0;
+    }
+}
